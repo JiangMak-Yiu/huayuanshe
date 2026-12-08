@@ -1,0 +1,25 @@
+version: 2.11.1
+apkFileName: doc_331657c23266_华缘社_4.9.71_焕界Nexus.V3.0版.apk
+isFrameworkApk: false
+usesFramework:
+  ids:
+  - 1
+  tag: null
+sdkInfo:
+  minSdkVersion: 26
+  targetSdkVersion: 34
+packageInfo:
+  forcedPackageId: 127
+  renameManifestPackage: null
+versionInfo:
+  versionCode: 561
+  versionName: 4.9.71
+sharedLibrary: false
+sparseResources: false
+compactEntries: false
+doNotCompress:
+- arsc
+- jpg
+- png
+- assets/dexopt/baseline.prof
+- assets/dexopt/baseline.profm

@@ -1,0 +1,16 @@
+# 构建中间产物
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+
+# 复现工作目录
+.work/
+
+# 样本与打包产物（仓库不收录 APK）
+*.apk
+*.jks
+*.keystore
+tools/apktool.jar

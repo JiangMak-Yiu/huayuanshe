@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="?selectableItemBackground" android:layout_width="fill_parent" android:layout_height="48.0dip" android:paddingStart="20.0dip" android:paddingEnd="16.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:layout_width="22.0dip" android:layout_height="22.0dip">
+        <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/bamboo_on_container" android:gravity="center" android:id="@id/tvLetter" android:background="@drawable/bg_letter_chip" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <ImageView android:id="@id/ivIcon" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" android:contentDescription="@null" />
+    </FrameLayout>
+    <TextView android:textSize="14.0sp" android:textColor="?colorOnSurface" android:ellipsize="end" android:id="@id/tvSiteName" android:layout_width="0.0dip" android:layout_height="wrap_content" android:maxLines="1" android:layout_weight="1.0" android:layout_marginStart="12.0dip" />
+    <ImageButton android:id="@id/ivDelete" android:background="?selectableItemBackgroundBorderless" android:padding="8.0dip" android:visibility="gone" android:layout_width="36.0dip" android:layout_height="36.0dip" android:src="@drawable/ic_delete" android:contentDescription="@string/delete" app:tint="@color/text_secondary" />
+    <ImageView android:id="@id/ivDrag" android:visibility="gone" android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ic_drag" android:contentDescription="@null" app:tint="?colorOnSurfaceVariant" />
+</LinearLayout>

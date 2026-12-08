@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bamboo">#ff3e9d86</color>
+    <color name="bamboo_container">#ff1b3a32</color>
+    <color name="bamboo_on_container">#ffc9e8de</color>
+    <color name="bg">#ff121614</color>
+    <color name="divider">#ff2a302d</color>
+    <color name="gold">#ffd8b54a</color>
+    <color name="surface">#ff1c211f</color>
+    <color name="surface_variant">#ff242b28</color>
+    <color name="text_primary">#ffe8edea</color>
+    <color name="text_secondary">#ff9aa5a0</color>
+</resources>

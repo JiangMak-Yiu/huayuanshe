@@ -1,0 +1,6 @@
+// 参考骨架：按 META-INF/*.version 与 import 反推，未验证可编译
+plugins {
+    id 'com.android.application' version '8.1.4' apply false
+    id 'org.jetbrains.kotlin.android' version '1.9.0' apply false
+    id 'org.jetbrains.kotlin.plugin.serialization' version '1.9.0' apply false
+}

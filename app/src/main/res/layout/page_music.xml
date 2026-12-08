@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/musicPageRoot" android:tag="music_page_root" android:paddingBottom="8.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/musicScroll" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+        <LinearLayout android:orientation="vertical" android:id="@id/llMusic" android:paddingTop="14.0dip" android:paddingBottom="8.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:paddingStart="14.0dip" android:paddingEnd="14.0dip" />
+    </FrameLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/musicLrcPanel" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+    <LinearLayout android:orientation="vertical" android:id="@id/musicMiniBar" android:background="@drawable/bg_music_minibar" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="6.0dip" android:layout_marginStart="10.0dip" android:layout_marginEnd="10.0dip" android:elevation="6.0dip">
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/text_primary" android:ellipsize="end" android:id="@id/tvMiniSong" android:paddingTop="8.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxLines="1" android:paddingStart="14.0dip" android:paddingEnd="14.0dip" />
+        <SeekBar android:id="@id/musicSeek" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="10.0dip" android:paddingEnd="10.0dip" android:progressTint="@color/bamboo" android:thumbTint="@color/bamboo" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="4.0dip" android:paddingBottom="8.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="14.0dip" android:paddingEnd="14.0dip">
+            <TextView android:textSize="18.0sp" android:textColor="@color/bamboo" android:id="@id/btnMiniPrev" android:padding="6.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⏮" />
+            <TextView android:textSize="16.0sp" android:textColor="@color/bamboo" android:id="@id/btnMiniPlay" android:background="@drawable/bg_social_pill" android:paddingTop="6.0dip" android:paddingBottom="6.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="▶" android:paddingStart="14.0dip" android:paddingEnd="14.0dip" android:layout_marginStart="10.0dip" />
+            <TextView android:textSize="18.0sp" android:textColor="@color/bamboo" android:id="@id/btnMiniNext" android:padding="6.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⏭" android:layout_marginStart="10.0dip" />
+            <TextView android:textSize="12.0sp" android:textColor="@color/text_secondary" android:gravity="end" android:id="@id/tvMiniTime" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="00:00 / 00:00" android:layout_weight="1.0" android:layout_marginStart="12.0dip" />
+            <TextView android:textSize="17.0sp" android:textColor="#ffe91e63" android:id="@id/btnMiniFav" android:padding="6.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="♡" android:layout_marginStart="10.0dip" />
+            <TextView android:textSize="14.0sp" android:textColor="@color/bamboo" android:id="@id/btnMiniLrc" android:background="@drawable/bg_social_pill" android:paddingTop="6.0dip" android:paddingBottom="6.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="词" android:paddingStart="12.0dip" android:paddingEnd="12.0dip" android:layout_marginStart="12.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

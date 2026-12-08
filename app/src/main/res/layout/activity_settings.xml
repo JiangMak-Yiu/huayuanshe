@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="?android:colorBackground" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="?colorSurface" android:layout_width="fill_parent" android:layout_height="56.0dip" android:paddingStart="6.0dip" android:paddingEnd="6.0dip">
+        <ImageButton android:id="@id/btnBack" android:background="?selectableItemBackgroundBorderless" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@drawable/ic_back" android:contentDescription="@string/cancel" app:tint="?colorOnSurface" />
+        <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="?colorOnSurface" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/settings" android:layout_weight="1.0" android:layout_marginStart="6.0dip" />
+    </LinearLayout>
+    <View android:background="@color/divider" android:layout_width="fill_parent" android:layout_height="1.0px" />
+    <androidx.core.widget.NestedScrollView android:paddingBottom="32.0dip" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="vertical" android:paddingTop="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="16.0dip" android:paddingEnd="16.0dip">
+            <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" style="@style/Widget.HuayuanShe.Card">
+                <LinearLayout android:orientation="vertical" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <com.google.android.material.materialswitch.MaterialSwitch android:textSize="15.0sp" android:textColor="?colorOnSurface" android:id="@id/swNotify" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="启用远程通知轮询" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorOnSurfaceVariant" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="由内置 Lua 脚本定时拉取远端 JSON，发现新版本号后本地弹通知" />
+                    <TextView android:textAppearance="@style/TextAppearance.HuayuanShe.Section" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dip" android:text="轮询通道" />
+                    <com.google.android.material.button.MaterialButtonToggleGroup android:id="@id/toggleProvider" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" app:selectionRequired="true" app:singleSelection="true">
+                        <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:id="@id/btnProvWeiyun" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="微云直链" android:layout_weight="1.0" android:insetLeft="2.0dip" android:insetRight="2.0dip" style="@style/Widget.Material3.Button.OutlinedButton" />
+                        <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:id="@id/btnProvHttp" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="HTTP JSON" android:layout_weight="1.0" android:insetLeft="2.0dip" android:insetRight="2.0dip" style="@style/Widget.Material3.Button.OutlinedButton" />
+                        <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:id="@id/btnProvApi" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="微云 API" android:layout_weight="1.0" android:insetLeft="2.0dip" android:insetRight="2.0dip" style="@style/Widget.Material3.Button.OutlinedButton" />
+                    </com.google.android.material.button.MaterialButtonToggleGroup>
+                    <com.google.android.material.textfield.TextInputLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:hint="通知端点（分享直链 / JSON 地址）" style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
+                        <com.google.android.material.textfield.TextInputEditText android:textSize="13.0sp" android:id="@id/etEndpoint" android:layout_width="fill_parent" android:layout_height="wrap_content" android:inputType="textUri" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.textfield.TextInputLayout android:id="@id/tilToken" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:hint="Token（仅微云 API 通道）" style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
+                        <com.google.android.material.textfield.TextInputEditText android:textSize="13.0sp" android:id="@id/etToken" android:layout_width="fill_parent" android:layout_height="wrap_content" android:inputType="text" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.textfield.TextInputLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:hint="轮询间隔（分钟，最小 15）" style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
+                        <com.google.android.material.textfield.TextInputEditText android:textSize="13.0sp" android:id="@id/etInterval" android:layout_width="fill_parent" android:layout_height="wrap_content" android:inputType="number" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                        <com.google.android.material.button.MaterialButton android:id="@id/btnRunNow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="立即运行一次" />
+                        <com.google.android.material.button.MaterialButton android:id="@id/btnViewScript" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="查看脚本" android:layout_marginStart="4.0dip" style="@style/Widget.Material3.Button.TextButton" />
+                        <com.google.android.material.button.MaterialButton android:id="@id/btnEditScript" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="编辑脚本" style="@style/Widget.Material3.Button.TextButton" />
+                        <com.google.android.material.button.MaterialButton android:id="@id/btnResetScript" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="恢复内置" style="@style/Widget.Material3.Button.TextButton" />
+                    </LinearLayout>
+                    <TextView android:textSize="10.0sp" android:textColor="?colorOnSurface" android:id="@id/tvLuaLog" android:background="@drawable/bg_log" android:padding="10.0dip" android:scrollbars="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:maxLines="10" android:textIsSelectable="true" android:fontFamily="monospace" />
+                    <TextView android:textSize="11.0sp" android:textColor="?colorOnSurfaceVariant" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="注意：系统后台最小周期为 15 分钟，且部分 ROM 会限制后台，通知可能有 15 分钟以上的延迟。微云直链可能存在防盗链与有效期，建议同时准备 HTTP JSON 通道作为兜底。" android:lineSpacingExtra="2.0dip" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" style="@style/Widget.HuayuanShe.Card">
+                <LinearLayout android:orientation="vertical" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorOnSurface" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="站点配置远程更新" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorOnSurfaceVariant" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="拉取一个站点清单 JSON，version 大于本地时应用（只更新配置，不更新代码）" />
+                    <com.google.android.material.textfield.TextInputLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:hint="配置 JSON 地址" style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
+                        <com.google.android.material.textfield.TextInputEditText android:textSize="13.0sp" android:id="@id/etConfigUrl" android:layout_width="fill_parent" android:layout_height="wrap_content" android:inputType="textUri" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+                        <com.google.android.material.button.MaterialButton android:id="@id/btnCheckConfig" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="检查配置更新" style="@style/Widget.Material3.Button.OutlinedButton" />
+                        <TextView android:textSize="11.0sp" android:textColor="?colorOnSurfaceVariant" android:id="@id/tvConfigStatus" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" style="@style/Widget.HuayuanShe.Card">
+                <LinearLayout android:orientation="vertical" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorOnSurface" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="外观" />
+                    <TextView android:textAppearance="@style/TextAppearance.HuayuanShe.Section" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="主题模式" />
+                    <com.google.android.material.button.MaterialButtonToggleGroup android:id="@id/toggleTheme" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" app:selectionRequired="true" app:singleSelection="true">
+                        <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:id="@id/btnThemeSystem" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="跟随系统" android:layout_weight="1.0" android:insetLeft="2.0dip" android:insetRight="2.0dip" style="@style/Widget.Material3.Button.OutlinedButton" />
+                        <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:id="@id/btnThemeLight" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="浅色" android:layout_weight="1.0" android:insetLeft="2.0dip" android:insetRight="2.0dip" style="@style/Widget.Material3.Button.OutlinedButton" />
+                        <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:id="@id/btnThemeDark" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="深色" android:layout_weight="1.0" android:insetLeft="2.0dip" android:insetRight="2.0dip" style="@style/Widget.Material3.Button.OutlinedButton" />
+                    </com.google.android.material.button.MaterialButtonToggleGroup>
+                    <com.google.android.material.materialswitch.MaterialSwitch android:textSize="14.0sp" android:textColor="?colorOnSurface" android:id="@id/swDesktopUa" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="新站点默认使用桌面版 UA" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" style="@style/Widget.HuayuanShe.Card">
+                <LinearLayout android:orientation="vertical" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorOnSurface" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="我的网站数据" />
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+                        <com.google.android.material.button.MaterialButton android:id="@id/btnExport" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="导出 JSON" style="@style/Widget.Material3.Button.OutlinedButton" />
+                        <com.google.android.material.button.MaterialButton android:id="@id/btnImport" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="导入 JSON" android:layout_marginStart="10.0dip" style="@style/Widget.Material3.Button.OutlinedButton" />
+                        <TextView android:textSize="11.0sp" android:textColor="?colorOnSurfaceVariant" android:id="@id/tvDataStatus" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" style="@style/Widget.HuayuanShe.Card">
+                <LinearLayout android:orientation="vertical" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorOnSurface" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="存储与缓存" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorOnSurfaceVariant" android:id="@id/tvCacheSize" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" />
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+                        <com.google.android.material.button.MaterialButton android:id="@id/btnClearWebCache" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="清除网页缓存" style="@style/Widget.Material3.Button.OutlinedButton" />
+                        <com.google.android.material.button.MaterialButton android:id="@id/btnClearIcons" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="清除站点图标" android:layout_marginStart="10.0dip" style="@style/Widget.Material3.Button.OutlinedButton" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                        <TextView android:textSize="13.0sp" android:textColor="?colorOnSurface" android:id="@id/tvAutoClean" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="定期自动清理缓存（每 7 天，不动登录记录）" android:layout_weight="1.0" />
+                        <androidx.appcompat.widget.SwitchCompat android:id="@id/swAutoClean" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <com.google.android.material.button.MaterialButton android:id="@id/btnSmartClean" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="选择清理项…" style="@style/Widget.Material3.Button.OutlinedButton" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorOnSurfaceVariant" android:id="@id/tvLoginInfo" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" />
+                    <com.google.android.material.button.MaterialButton android:id="@id/btnClearLogin" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="清除登录信息…" style="@style/Widget.Material3.Button.OutlinedButton" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" style="@style/Widget.HuayuanShe.Card">
+                <LinearLayout android:orientation="vertical" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorOnSurface" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="安全状态" />
+                    <TextView android:textSize="13.0sp" android:textColor="?colorOnSurface" android:id="@id/tvSignStatus" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" />
+                    <TextView android:textSize="13.0sp" android:textColor="?colorOnSurface" android:id="@id/tvIntegrityStatus" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" />
+                    <TextView android:textSize="13.0sp" android:textColor="?colorOnSurface" android:id="@id/tvDebugStatus" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" />
+                    <TextView android:textSize="13.0sp" android:textColor="?colorOnSurface" android:id="@id/tvBackupStatus" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" style="@style/Widget.HuayuanShe.Card">
+                <LinearLayout android:orientation="vertical" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorOnSurface" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="说明与支持" />
+                    <TextView android:gravity="center_vertical" android:id="@id/btnAppIntro" android:layout_width="fill_parent" android:layout_height="48.0dip" android:text="APP 相关说明" style="@style/Widget.HuayuanShe.TextRow" />
+                    <TextView android:gravity="center_vertical" android:id="@id/btnLaw" android:layout_width="fill_parent" android:layout_height="48.0dip" android:text="法律法规说明" style="@style/Widget.HuayuanShe.TextRow" />
+                    <TextView android:gravity="center_vertical" android:id="@id/btnTutorial" android:layout_width="fill_parent" android:layout_height="48.0dip" android:text="使用教程" style="@style/Widget.HuayuanShe.TextRow" />
+                    <TextView android:gravity="center_vertical" android:id="@id/btnCommunity" android:layout_width="fill_parent" android:layout_height="48.0dip" android:text="社群分享" style="@style/Widget.HuayuanShe.TextRow" />
+                    <TextView android:gravity="center_vertical" android:id="@id/btnFeedback2" android:layout_width="fill_parent" android:layout_height="48.0dip" android:text="问题反馈" style="@style/Widget.HuayuanShe.TextRow" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" style="@style/Widget.HuayuanShe.Card">
+                <LinearLayout android:orientation="vertical" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorOnSurface" android:id="@id/tvVersion" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorOnSurfaceVariant" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="轻量网址聚合容器 · 不做插件框架" />
+                    <TextView android:gravity="center_vertical" android:id="@id/btnPrivacy" android:layout_width="fill_parent" android:layout_height="48.0dip" android:text="隐私政策" style="@style/Widget.HuayuanShe.TextRow" />
+                    <TextView android:gravity="center_vertical" android:id="@id/btnDisclaimer" android:layout_width="fill_parent" android:layout_height="48.0dip" android:text="内容免责声明" style="@style/Widget.HuayuanShe.TextRow" />
+                    <TextView android:gravity="center_vertical" android:id="@id/btnFeedback" android:layout_width="fill_parent" android:layout_height="48.0dip" android:text="举报 / 反馈" style="@style/Widget.HuayuanShe.TextRow" />
+                    <TextView android:gravity="center_vertical" android:id="@id/btnLicenses" android:layout_width="fill_parent" android:layout_height="48.0dip" android:text="开源许可" style="@style/Widget.HuayuanShe.TextRow" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

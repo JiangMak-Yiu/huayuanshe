@@ -69,6 +69,14 @@ tools/                         复现脚本与 apktool 配置
 
 `INTERNET`、`POST_NOTIFICATIONS`、`FOREGROUND_SERVICE`、`FOREGROUND_SERVICE_MEDIA_PLAYBACK`、`WAKE_LOCK`、`WRITE_EXTERNAL_STORAGE`（maxSdk 28）、`ACCESS_NETWORK_STATE`、`RECEIVE_BOOT_COMPLETED`。网络配置开启明文流量（`usesCleartextTraffic=true`）。
 
+## 已做的改动（mods/）
+
+| 目录 | 内容 |
+|---|---|
+| `mods/ui-scale/` | 界面缩放：设置→外观新增四档（90 / 100 / 110 / 125%），改写 Activity 的 `densityDpi`，原生界面与网页内容一起缩放。含三个新 smali 类、布局补丁与统一 diff |
+
+改动做在 smali 层（反编译的 Java 源码不可编译），复现方式见各目录下的 `README.md`。
+
 ## 复现方法
 
 ```bash

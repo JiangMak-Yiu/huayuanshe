@@ -1,0 +1,43 @@
+--- a/smali/f/n.smali	2026-12-08 18:44:30.600661891 +0800
++++ b/smali/f/n.smali	2026-12-08 18:39:40.418274448 +0800
+@@ -712,6 +712,10 @@
+     move-object p1, v2
+ 
+     :goto_7
++    invoke-static {p1}, Lf/HysScale;->wrap(Landroid/content/Context;)Landroid/content/Context;
++
++    move-result-object p1
++
+     invoke-super {p0, p1}, Landroid/content/ContextWrapper;->attachBaseContext(Landroid/content/Context;)V
+ 
+     return-void
+--- a/smali/com/huayuanshe/app/ui/SettingsActivity.smali	2026-12-08 18:44:30.176658591 +0800
++++ b/smali/com/huayuanshe/app/ui/SettingsActivity.smali	2026-12-08 18:40:39.178781989 +0800
+@@ -1518,6 +1518,8 @@
+ 
+     invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+ 
++    invoke-static/range {p0 .. p0}, Lf/HysScaleUi;->bind(Landroid/app/Activity;)V
++
+     invoke-virtual/range {p0 .. p0}, Lcom/huayuanshe/app/ui/SettingsActivity;->u()V
+ 
+     return-void
+--- a/res/layout/activity_settings.xml	2026-12-08 18:38:23.185583867 +0800
++++ b/res/layout/activity_settings.xml	2026-12-08 18:38:23.193583941 +0800
+@@ -59,7 +59,15 @@
+                         <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:id="@id/btnThemeLight" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="浅色" android:layout_weight="1.0" android:insetLeft="2.0dip" android:insetRight="2.0dip" style="@style/Widget.Material3.Button.OutlinedButton" />
+                         <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:id="@id/btnThemeDark" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="深色" android:layout_weight="1.0" android:insetLeft="2.0dip" android:insetRight="2.0dip" style="@style/Widget.Material3.Button.OutlinedButton" />
+                     </com.google.android.material.button.MaterialButtonToggleGroup>
+-                    <com.google.android.material.materialswitch.MaterialSwitch android:textSize="14.0sp" android:textColor="?colorOnSurface" android:id="@id/swDesktopUa" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="新站点默认使用桌面版 UA" />
++                                        <TextView android:textAppearance="@style/TextAppearance.HuayuanShe.Section" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="界面缩放" />
++                    <com.google.android.material.button.MaterialButtonToggleGroup android:id="@+id/toggleScale" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" app:selectionRequired="true" app:singleSelection="true">
++                        <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:id="@+id/btnScaleS" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="小 90%" android:layout_weight="1.0" android:insetLeft="2.0dip" android:insetRight="2.0dip" style="@style/Widget.Material3.Button.OutlinedButton" />
++                        <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:id="@+id/btnScaleM" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="标准 100%" android:layout_weight="1.0" android:insetLeft="2.0dip" android:insetRight="2.0dip" style="@style/Widget.Material3.Button.OutlinedButton" />
++                        <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:id="@+id/btnScaleL" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="大 110%" android:layout_weight="1.0" android:insetLeft="2.0dip" android:insetRight="2.0dip" style="@style/Widget.Material3.Button.OutlinedButton" />
++                        <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:id="@+id/btnScaleXL" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="特大 125%" android:layout_weight="1.0" android:insetLeft="2.0dip" android:insetRight="2.0dip" style="@style/Widget.Material3.Button.OutlinedButton" />
++                    </com.google.android.material.button.MaterialButtonToggleGroup>
++                    <TextView android:textSize="12.0sp" android:textColor="?colorOnSurfaceVariant" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="整个界面与网页内容一起缩放，切换后立即重建当前页面" />
++<com.google.android.material.materialswitch.MaterialSwitch android:textSize="14.0sp" android:textColor="?colorOnSurface" android:id="@id/swDesktopUa" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="新站点默认使用桌面版 UA" />
+                 </LinearLayout>
+             </com.google.android.material.card.MaterialCardView>
+             <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" style="@style/Widget.HuayuanShe.Card">
